@@ -1,0 +1,70 @@
+# Configuracion operativa del controlador de actualizaciones.
+# Define calendario, rutas temporales/backups y parametros de scraping.
+
+[execution]
+log_level = "INFO"
+
+
+#Limitador a actualización semanal
+[schedule]
+timezone = "Europe/Madrid"
+interval_seconds = 604800
+
+
+
+#Estos dias puede saltarse el limitador temporal
+[[schedule.annual]]
+id = "inicio_curso"
+month = 9
+day = 1
+hour = 4
+minute = 0
+
+[[schedule.annual]]
+id = "preparacion_curso_siguiente"
+month = 6
+day = 1
+hour = 4
+minute = 0
+
+[pipelines]
+tabular = true
+semantic = true
+
+[cleanup]
+enabled = false
+backup_keep_last = 3
+backup_min_age_days = 7
+temporal_max_age_hours = 48
+orphaned_semantic_corpus = false
+
+[paths]
+state_path = "../data/update_state.json"
+log_path = "../logs/update_controller.log"
+lock_path = "../data/update_controller.lock"
+run_log_root = "../data/update_runs"
+tabular_tmp_root = "../u/tabular"
+tabular_archive_root = "../data/raw"
+backup_root = "../backups/update_controller"
+semantic_root = "../data/guias_docentes"
+semantic_tmp_root = "../u/semantic"
+vector_db_root = "../data/vector_db/chroma"
+
+[tabular]
+academic_year_start_month = 9
+next_course_from_month = 6
+years = []
+id_cal = 51
+default_id_cal = 51
+cuatrs = "1,2"
+timeout = 30
+insecure = true
+allow_without_backup = false
+
+[semantic]
+courses = []
+timeout = 20
+retries = 1
+html_timeout = 2
+html_retries = 0
+insecure = false

@@ -1,0 +1,8 @@
+{
+  "courses": [
+    {
+      "curso_academico": "2025-2026",
+      "output": "tests/fixtures/semantic_manifest/guias.jsonl"
+    }
+  ]
+}

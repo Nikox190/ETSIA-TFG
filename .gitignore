@@ -1,0 +1,52 @@
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local config
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+config/mysql_env.bat
+
+# Editors and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# JavaScript frontend artifacts
+node_modules/
+web/node_modules/
+web/dist/
+
+# Logs, backups, and temporary output
+*.log
+logs/
+backups/
+output.txt
+u/
+
+# Local project reference notes
+docs/project_reference.md
+
+# Local databases, indexes, and generated stores
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+rag_index.sqlite
+identifier.sqlite
+analysis_schema.sqlite
+database/tfg_etsi.db
+data/vector_db/
+
+# Generated datasets, indexes, local state, and run outputs
+data/
